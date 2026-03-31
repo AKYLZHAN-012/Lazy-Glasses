@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lazy Glasses</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #b78fc1;
+      color: white;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+      color: black;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #8a00d4;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #3a2d40;
+      box-shadow: 0 0 15px rgba(255,255,255,0.35);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-box {
+      width: 100%;
+      height: 560px;
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+      background: #1c2230;
+    }
+
+    .hero-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.5s ease;
+    }
+
+    .hero-box:hover img {
+      transform: scale(1.03);
+    }
+
+    .info-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 10px 8px;
+      font-size: 22px;
+      color: #fff8ff;
+      flex-wrap: wrap;
+    }
+
+    .contact-section {
+      padding: 70px 0 90px;
+    }
+
+    .contact-section h1 {
+      text-align: center;
+      font-size: 64px;
+      margin-bottom: 55px;
+      font-weight: 500;
+      text-shadow: 0 0 10px rgba(255,255,255,0.15);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-left p {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: #fff7ff;
+    }
+
+    .qr-boxes {
+      display: flex;
+      gap: 34px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .qr-item {
+      text-align: center;
+    }
+
+    .qr-item img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 24px;
+      background: white;
+      padding: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: 0.3s ease;
+    }
+
+    .qr-item img:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 0 18px rgba(255,255,255,0.4);
+    }
+
+    .qr-item p {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .form-box {
+      padding-top: 10px;
+    }
+
+    .form-box input,
+    .form-box textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      font-size: 18px;
+      background: #f3ece9;
+      color: #4b3b4f;
+      transition: 0.3s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .form-box textarea {
+      min-height: 70px;
+      resize: none;
+      background: linear-gradient(135deg, #c46ce1, #b85bd5);
+      color: white;
+    }
+
+    .form-box input:focus,
+    .form-box textarea:focus {
+      transform: scale(1.01);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.28);
+    }
+
+    .btn-wrap {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .form-box button {
+      background: linear-gradient(135deg, #d98fff, #b25bd8);
+      color: white;
+      border: none;
+      padding: 14px 34px;
+      font-size: 20px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 8px 20px rgba(151, 65, 201, 0.35);
+    }
+
+    .form-box button:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 18px rgba(255,255,255,0.35);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 30px;
+      font-size: 16px;
+      color: #f8ecff;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-section h1 {
+        font-size: 42px;
+      }
+
+      .hero-box {
+        height: 360px;
+      }
+
+      .info-bar {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          LAZY<br>GLASS<span>ES</span>
+        </div>
+
+        <nav>
+          <a href="#about">О нас</a>
+          <a href="#buy">Покупка</a>
+          <a href="#trust">Нам доверяют</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="about">
+      <div class="hero-box">
+        <img src="https://cdn.lifehacker.ru/wp-content/uploads/2022/08/1dabfc976ed32b2ed050ab6c10e5dcc460f2278575e840825b4916ae1316da2e_1659356878-1170x585.jpg" alt="Очки">
+      </div>
+
+      <div class="info-bar">
+        <div>Төле би, 109, Almaty, 050012, Almaty Qalasy</div>
+        <div>+7 747 482 7263</div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacts">
+      <h1>Связь с нами</h1>
+
+      <div class="contact-grid">
+        <div class="contact-left">
+          <p>Email: info@lazyglasses.kz</p>
+          <p>Телефон: +7 747 482 7263</p>
+          <p>Адрес: Almaty, Almaty Qalasy, Төле би, 109</p>
+
+          <div class="qr-boxes">
+            <div class="qr-item">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://instagram.com/lazyglasses" alt="QR 1">
+              <p>@lazyglasses</p>
+            </div>
+
+            <div class="qr-item">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://instagram.com/lazy_glasses" alt="QR 2">
+              <p>@lazy_glasses</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <input type="text" placeholder="ФИО">
+          <input type="email" placeholder="Электронная почта">
+          <textarea placeholder="Что желаете?"></textarea>
+
+          <div class="btn-wrap">
+            <button>Отправить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Lazy Glasses
+    </footer>
+  </div>
+
+</body>
+</html>
